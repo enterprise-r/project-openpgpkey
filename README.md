@@ -1,5 +1,10 @@
 # openpgpkey
 
+This repository is public. Anyone working here, human or bot, follows
+the stricter public-repository rule at `r/docs/system/git.md`. Internal
+details are referenced only as R-Sys paths, never as private URLs and
+never by copying their contents.
+
 OpenPGP Web Key Directory for `@enterprise-r.com`.
 Pages host: `openpgpkey.enterprise-r.com`.
 
