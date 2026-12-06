@@ -1,15 +1,13 @@
 # openpgpkey
 
-This repository is public. Anyone working here, human or bot, follows
-the stricter public-repository rule at `r/docs/system/git.md`. Internal
-details are referenced only as R-Sys paths, never as private URLs and
-never by copying their contents.
+This repository is public. Anyone working here, human or bot, follows the stricter
+public-repository rule at `r/docs/system/git.md`. Internal details are referenced only as R-Sys
+paths, never as private URLs and never by copying their contents.
 
-OpenPGP Web Key Directory for `@enterprise-r.com`.
-Pages host: `openpgpkey.enterprise-r.com`.
+OpenPGP Web Key Directory for `@enterprise-r.com`. Pages host: `openpgpkey.enterprise-r.com`.
 
-| Name | Mailbox | hu |
-| --- | --- | --- |
+| Name         | Mailbox                  | hu                               |
+| ------------ | ------------------------ | -------------------------------- |
 | Andrea Ratto | a.ratto@enterprise-r.com | rpbwt98wzprtcdhi3swi71pii4tydtmq |
 
 Lookup: `https://openpgpkey.enterprise-r.com/.well-known/openpgpkey/enterprise-r.com/hu/<hu>`
