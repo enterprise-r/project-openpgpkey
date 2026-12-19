@@ -12,4 +12,8 @@ OpenPGP Web Key Directory for `@enterprise-r.com`. Pages host: `openpgpkey.enter
 
 Lookup: `https://openpgpkey.enterprise-r.com/.well-known/openpgpkey/enterprise-r.com/hu/<hu>`
 
-Import all keys: `curl -fsSL https://openpgpkey.enterprise-r.com/import.sh | sh`
+Import all keys:
+
+```sh
+curl -fsSL https://openpgpkey.enterprise-r.com/import.sh | sh
+```
