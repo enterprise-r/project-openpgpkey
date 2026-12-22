@@ -1,0 +1,21 @@
+#!/bin/sh
+# Build the Pages site in _site/: the WKD files and an import.sh for every key in hu/.
+set -eu
+
+cd "$(dirname "$0")/.."
+host=openpgpkey.enterprise-r.com
+wkd=.well-known/openpgpkey/enterprise-r.com
+hus=$(ls "$wkd/hu" | paste -sd ' ')
+
+rm -rf _site
+mkdir -p "_site/$wkd"
+cp -R "$wkd/." "_site/$wkd"
+cat >_site/import.sh <<SH
+#!/bin/sh
+# Import the OpenPGP public keys published at $host.
+set -eu
+
+for hu in $hus; do
+  curl -fsSL "https://$host/$wkd/hu/\$hu" | gpg --batch --quiet --import
+done
+SH

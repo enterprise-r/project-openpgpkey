@@ -2,9 +2,9 @@
 
 OpenPGP Web Key Directory for `@enterprise-r.com`. Pages host: `openpgpkey.enterprise-r.com`.
 
-| Name         | Mailbox                  | hu                               |
-| ------------ | ------------------------ | -------------------------------- |
-| Andrea Ratto | a.ratto@enterprise-r.com | rpbwt98wzprtcdhi3swi71pii4tydtmq |
+The keys are the files in `.well-known/openpgpkey/enterprise-r.com/hu/`, each named by the hu
+of its mailbox: the WKD hash of its local part. `bin/build` assembles the site in `_site/`,
+with an `import.sh` for every key, and the Pages workflow deploys it on each push to `main`.
 
 Lookup: `https://openpgpkey.enterprise-r.com/.well-known/openpgpkey/enterprise-r.com/hu/<hu>`
 
