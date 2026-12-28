@@ -10,6 +10,7 @@ hus=$(ls "$wkd/hu" | paste -sd ' ')
 rm -rf _site
 mkdir -p _site
 cp index.html _site/
+cp index.html _site/404.html
 cp -R assets _site/
 mkdir -p "_site/$wkd"
 cp -R "$wkd/." "_site/$wkd"
