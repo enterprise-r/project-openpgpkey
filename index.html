@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0C040F" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The OpenPGP Web Key Directory of enterprise-r.com." />
+    <title>OpenPGP keys · enterprise-R</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ui-bg: #0C040F;
+        --ui-bg-lighter: #181820;
+        --ui-border: #3F2C53;
+        --ui-fg-dark: #9385A5;
+        --ui-fg: #E0E6E2;
+        --ui-fg-light: #B6C1CC;
+        --ui-fg-bright: #FFF3E6;
+        --ui-yellow: #E4D58B;
+        --ui-yellow-bright: #EFE3A6;
+        --ui-green: #77AF8A;
+        --ui-cyan: #96C5CF;
+        --ui-magenta-bright: #D2BCED;
+        --ui-separator: linear-gradient(to right,
+          rgb(119 175 138 / 0) 0%,
+          #77AF8A 12.5%,
+          #BA9EDA 33.5%,
+          #F4B965 50%,
+          #BA9EDA 66.5%,
+          #77AF8A 87.5%,
+          rgb(119 175 138 / 0) 100%);
+        --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { background: var(--ui-bg); }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: var(--ui-bg);
+        color: var(--ui-fg);
+        font-family: var(--font-text);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      main {
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: clamp(2.5rem, 8vh, 5rem) clamp(1.25rem, 5vw, 2rem);
+      }
+
+      .footer-logo {
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        border-radius: 4px;
+        line-height: 0;
+      }
+      .footer-logo img { display: block; width: clamp(9rem, 32vw, 11rem); height: auto; }
+
+      .label {
+        margin: 0 0 0.6rem;
+        color: var(--ui-yellow);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 1.25rem;
+        color: var(--ui-green);
+        font-size: clamp(1.6rem, 4.2vw, 2.125rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      p { margin: 0 0 1rem; text-wrap: pretty; }
+      .lead { color: var(--ui-fg); }
+      .muted { color: var(--ui-fg-light); }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        color: var(--ui-fg-bright);
+        background: var(--ui-bg-lighter);
+        border: 1px solid var(--ui-border);
+        border-radius: 4px;
+        padding: 0.05em 0.35em;
+        white-space: nowrap;
+      }
+
+      .endpoint {
+        margin: 1.5rem 0 0;
+      }
+      .endpoint-title {
+        margin: 0 0 0.5rem;
+        color: var(--ui-fg-dark);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      pre {
+        margin: 0;
+        padding: 0.85rem 1rem;
+        background: var(--ui-bg-lighter);
+        border: 1px solid var(--ui-border);
+        border-radius: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        line-height: 1.55;
+        color: var(--ui-fg-bright);
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+      }
+      pre code {
+        background: none;
+        border: 0;
+        padding: 0;
+        font-size: inherit;
+        color: inherit;
+        white-space: inherit;
+      }
+      .endpoint + .endpoint { margin-top: 1.25rem; }
+
+      .note {
+        margin: 1rem 0 0;
+        color: var(--ui-fg-dark);
+        font-size: 0.9375rem;
+      }
+
+      a { color: var(--ui-magenta-bright); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+      a:visited { color: var(--ui-yellow); }
+      a:hover { color: var(--ui-yellow-bright); }
+      a:focus-visible, .footer-logo:focus-visible {
+        outline: 2px solid var(--ui-cyan);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+      pre a { color: var(--ui-fg-bright); text-decoration-color: var(--ui-magenta-bright); }
+      pre a:visited { color: var(--ui-fg-bright); text-decoration-color: var(--ui-yellow); }
+      pre a:hover { color: var(--ui-yellow-bright); text-decoration-color: currentColor; }
+
+      .rule {
+        height: 2px;
+        margin: clamp(2.25rem, 6vh, 3rem) 0 1.25rem;
+        border: 0;
+        background: var(--ui-separator);
+      }
+
+      @media (max-width: 26rem) {
+        body { font-size: 1rem; }
+        code { white-space: normal; overflow-wrap: break-word; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="label">OpenPGP Web Key Directory</p>
+      <h1>OpenPGP public keys for @enterprise-r.com</h1>
+      <p class="lead">
+        This host is the OpenPGP Web Key Directory for
+        <code><nobr>@enterprise-r.com</nobr></code
+        >. Public keys are served under <code><nobr>.well-known/openpgpkey/</nobr></code> for
+        automated client discovery.
+      </p>
+      <div class="endpoint">
+        <p class="endpoint-title">Import all published keys</p>
+        <pre><code><nobr>curl -fsSL</nobr> https://<wbr><nobr>openpgpkey.enterprise-r.com</nobr>/<wbr><nobr>import.sh | sh</nobr></code></pre>
+      </div>
+      <p class="note">Import script: <a href="/import.sh">/import.sh</a></p>
+      <hr class="rule" />
+      <a class="footer-logo" href="https://www.enterprise-r.com/" aria-label="enterprise-R"
+        ><img src="assets/logo-wide-pulse.svg" width="320" height="56" alt=""
+      /></a>
+    </main>
+  </body>
+</html>
